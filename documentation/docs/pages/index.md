@@ -48,7 +48,7 @@ and are re-run each time the configurations are re-tested.
 Every configuration, both the COSIMA community ones and the MOM6 examples, was run in the same way:
 
 - on NCI Gadi, with a prebuilt executable from the ACCESS-OM3 release
-  ([`access-om3/2026.05.004`](https://github.com/ACCESS-NRI/ACCESS-OM3/releases)): the MOM6
+  ([`access-om3/2026.11.000`](https://github.com/ACCESS-NRI/ACCESS-OM3/releases)): the MOM6
   ocean-only `mom6-solo`, or the coupled `access-om3-MOM6` for the ACCESS-OM3 single column; so
   nobody has to compile MOM6;
 - with [payu](https://payu.readthedocs.io), from one script per configuration, shown in full on
@@ -61,7 +61,7 @@ Details: [How this website is generated](configurations/how-they-were-run.md).
 
 ## Quick start
 
-You don't need to compile MOM6: the ACCESS-OM3 release (`module load access-om3/2026.05.004`)
+You don't need to compile MOM6: the ACCESS-OM3 release (`module load access-om3/2026.11.000`)
 ships the ocean-only executable `mom6-solo`. Every configuration on the
 [Overview](configurations/Overview.md) has one script that sets it up and runs it with
 [payu](https://payu.readthedocs.io) on NCI Gadi.

@@ -27,7 +27,7 @@ WALLTIME=${WALLTIME:-12:00:00}   # PBS walltime (repository default; ~1.5 h per 
 
 # ---- Pinned versions (exactly what was tested) -------------------------------
 ANU_TUB_COMMIT=e413708c4b1446e267b42f2f0da95d6ab48ae0e0   # ACCESS-Community-Hub/anu-tub main, 2026-07-27
-ACCESS_OM3_MODULE=access-om3/2026.05.004                  # provides the `mom6-solo` executable
+ACCESS_OM3_MODULE=access-om3/2026.11.000                  # provides the `mom6-solo` executable
 PAYU_MODULE=payu/1.3.6_1
 PYTHON_MODULE=conda/analysis3-26.10                       # xarray/netCDF4 to make the inputs
 

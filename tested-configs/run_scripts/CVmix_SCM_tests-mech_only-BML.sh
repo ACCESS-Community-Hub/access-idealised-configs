@@ -24,7 +24,7 @@ LAB=${LAB:-/scratch/$PROJECT/$USER/mom6-examples}                   # payu "labo
 
 # ---- Pinned versions (exactly what was tested) -------------------------------
 MOM6_EXAMPLES_COMMIT=c1730b8efe16cf7f12fc8db588115cae50f3e802   # NOAA-GFDL/MOM6-examples, branch dev/gfdl
-ACCESS_OM3_MODULE=access-om3/2026.05.004          # provides the `mom6-solo` executable
+ACCESS_OM3_MODULE=access-om3/2026.11.000          # provides the `mom6-solo` executable
 PAYU_MODULE=payu/1.3.6_1
 DATASETS=/g/data/ol01/access-iom3-configs/mom6exampledata/backup   # unpacked copy of GFDL's MOM6-examples input data
 

@@ -17,7 +17,7 @@
 #==============================================================================
 set -euo pipefail
 OWN=${1:?"usage: bash compare_with_release.sh /path/to/your/bin/mom6-solo"}
-ACCESS_OM3_MODULE=${ACCESS_OM3_MODULE:-access-om3/2026.05.004}
+ACCESS_OM3_MODULE=${ACCESS_OM3_MODULE:-access-om3/2026.11.000}
 
 module use /g/data/vk83/modules
 module load "$ACCESS_OM3_MODULE"

@@ -24,7 +24,7 @@ LAB=${LAB:-/scratch/$PROJECT/$USER/mom6}                   # payu "laboratory" (
 # ---- Pinned versions (exactly what was tested) -------------------------------
 CONFIG_COMMIT=094d9177bf5ada2032f502463f0546d87a24bd9b   # branch isomip-plus-ocean0-sigmashelfzstar
 INPUT_COMMIT=3b86dc0bcb4b7a38156bdb3b94952fe47bb51887    # claireyung/isomip-test-mom6-for-iom3-configs
-ACCESS_OM3_MODULE=access-om3/2026.05.004                 # provides the `mom6-solo` executable
+ACCESS_OM3_MODULE=access-om3/2026.11.000                 # provides the `mom6-solo` executable
 PAYU_MODULE=payu/1.3.6_1
 
 mkdir -p "$WORK_DIR"

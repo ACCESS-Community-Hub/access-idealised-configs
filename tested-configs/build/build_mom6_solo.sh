@@ -18,7 +18,7 @@ set -euo pipefail
 
 # ---- Settings you may want to change ----------------------------------------
 BUILD_DIR=${BUILD_DIR:-/g/data/$PROJECT/$USER/mom6-solo-build}  # holds ACCESS-OM3 clone + Spack env
-ACCESS_OM3_RELEASE=${ACCESS_OM3_RELEASE:-2026.05.004}           # github.com/ACCESS-NRI/ACCESS-OM3/releases
+ACCESS_OM3_RELEASE=${ACCESS_OM3_RELEASE:-2026.11.000}           # github.com/ACCESS-NRI/ACCESS-OM3/releases
 # Optional: keep Spack's install tree and caches inside BUILD_DIR instead of
 # the default /g/data/$PROJECT/$USER/spack/1.1/{release,sourcecache,cache} (1 = yes).
 LOCAL_SPACK_DIRS=${LOCAL_SPACK_DIRS:-0}

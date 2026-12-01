@@ -1,16 +1,16 @@
 # Building MOM6
 
 !!! tip "Do you need to build MOM6?"
-    The ACCESS-OM3 release module `access-om3/2026.05.004` includes the MOM6 ocean-only executable, `mom6-solo`. To find it:
+    The ACCESS-OM3 release module `access-om3/2026.11.000` includes the MOM6 ocean-only executable, `mom6-solo`. To find it:
 
     ```bash
     module use /g/data/vk83/modules
-    module load access-om3/2026.05.004
+    module load access-om3/2026.11.000
     which mom6-solo
     ```
 
     To run it with payu, set `exe: mom6-solo` in `config.yaml` and load
-    `access-om3/2026.05.004` in its `modules:` section; the scripts on the
+    `access-om3/2026.11.000` in its `modules:` section; the scripts on the
     [configuration pages](../configurations/Overview.md) do both. The executable is built for
     Intel Sapphire Rapids CPUs, so run it on the `normalsr` queue.
 

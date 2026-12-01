@@ -22,7 +22,7 @@ LAB=${LAB:-/scratch/$PROJECT/$USER/access-om3}                      # payu "labo
 
 # ---- Pinned versions (exactly what was tested) -------------------------------
 CONFIG_COMMIT=9a8310b09bd4b97c676ccbd0b54ddf4dfe686b5f   # branch jra_ryf+wombatlite
-ACCESS_OM3_MODULE=access-om3/2026.05.004                 # provides access-om3-MOM6
+ACCESS_OM3_MODULE=access-om3/2026.11.000                 # provides access-om3-MOM6
 PAYU_MODULE=payu/1.3.6_1
 
 # ---- 1. Get the configuration -------------------------------------------------
