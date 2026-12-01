@@ -90,7 +90,12 @@ the anu-tub repository; for ISOMIP+, Claire Yung's own run; for the ACCESS-OM3 s
 one committed in om3-mom6-single-column. The differences (renamed, new
 or removed parameters, changed defaults) are listed on each page, because they show where
 the ACCESS-OM3 MOM6 version behaves differently from the one the configuration was
-written for. We did **not** compare answers bit-for-bit.
+written for. We do not compare answers with GFDL's runs.
+
+**Answers compared with the previous release:** each run's energy file is compared,
+byte for byte, with the one committed for the previous ACCESS-OM3 release that was
+tested (the git history of `tested-configs/results/` keeps every tested release).
+@RELEASE_COMPARISON@
 
 **Domain, forcing and output:** each successful run's page shows the output of the notebook
 [`notebooks/explore_run.ipynb`](@REPO_URL@/blob/@PAGES_COMMIT@/tested-configs/notebooks/explore_run.ipynb),

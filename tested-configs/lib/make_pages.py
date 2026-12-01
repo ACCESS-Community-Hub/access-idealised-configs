@@ -82,6 +82,62 @@ if _dirty:
     print("WARNING: uncommitted script changes; pages will link to", PAGES_COMMIT[:8],
           "which does not contain them:\n" + _dirty)
 
+def _git_show(rev, path):
+    """Contents of tested-configs/<path> at commit rev, or None."""
+    r = subprocess.run(["git", "-C", HERE, "show", f"{rev}:tested-configs/{path}"],
+                       capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def find_previous_release():
+    """The newest commit whose results/environment.json names a different ACCESS-OM3 module:
+    the results committed there are the previous release's. Returns (commit, environment) or None."""
+    log = subprocess.run(["git", "-C", HERE, "log", "--format=%H", "--", "results/environment.json"],
+                         capture_output=True, text=True).stdout.split()
+    for rev in log:
+        text = _git_show(rev, "results/environment.json")
+        if text:
+            env = json.loads(text)
+            if env.get("access_om3_module") != environment.get("access_om3_module"):
+                return rev, env
+    return None
+
+
+PREVIOUS = find_previous_release()
+
+
+def compare_with_previous(name, s):
+    """'same', ('differ', old_last_line, new_last_line) or None: this run's energy file against the
+    one committed for the previous release (both must come from successful runs)."""
+    if not PREVIOUS or not s or not s.get("ok"):
+        return None
+    stats = s.get("stats_file", "ocean.stats")
+    old_summary = _git_show(PREVIOUS[0], f"results/{name}/summary.json")
+    old = _git_show(PREVIOUS[0], f"results/{name}/{stats}")
+    new_path = os.path.join(HERE, "results", name, stats)
+    if not old or not old_summary or not json.loads(old_summary).get("ok") or not os.path.exists(new_path):
+        return None
+    new = open(new_path).read()
+    if old == new:
+        return "same"
+    last = lambda t: [l for l in t.splitlines() if l.strip()][-1].strip()
+    return ("differ", last(old), last(new))
+
+
+def previous_release_lines(name, s):
+    """One sentence on the configuration page comparing the answers with the previous release."""
+    c = compare_with_previous(name, s)
+    if c is None:
+        return []
+    prev = f"`{PREVIOUS[1]['access_om3_module']}` (tested {PREVIOUS[1].get('date', '?')})"
+    stats = f"`{s.get('stats_file', 'ocean.stats')}`"
+    if c == "same":
+        return [f"Compared with the previous tested release, {prev}: {stats} is **identical**, "
+                "bit for bit, so the answers did not change.", ""]
+    return [f"Compared with the previous tested release, {prev}: {stats} **differs**, so the "
+            "answers changed. Last line before and after:", "", "```text", c[1], c[2], "```", ""]
+
+
 examples = []
 section = "Examples"
 for line in open(os.path.join(HERE, "examples.txt")):
@@ -431,6 +487,7 @@ def results_section(name, s, assets, config_rows, reference_label, nb_prefix="..
     lines += ["## What we got", ""]
     if s.get("ocean_stats_tail"):
         lines += [f"Last lines of `{s.get('stats_file', 'ocean.stats')}`:", "", "```text"] + s["ocean_stats_tail"] + ["```", ""]
+    lines += previous_release_lines(name, s)
     if s.get("key_params") and not notebook:          # the notebook shows the same table
         lines += ["Key parameters of this run (from `MOM_parameter_doc.all`):", "",
                   "| Parameter | Value |", "|---|---|"]
@@ -660,6 +717,27 @@ text = (f"In the last test ({environment['date']}), {n_comm_ok}/{len(COMMUNITY)}
         f"configurations and {n_ex_ok}/{len(examples)} MOM6-example runs ran successfully.")
 open(os.path.join(HERE, "results", "status-summary.md"), "w").write(text + "\n")
 
+def release_comparison_text():
+    """The paragraph for "How this website is generated": which runs changed answers."""
+    if not PREVIOUS:
+        return "No earlier release has been tested yet."
+    names = [n for n, *_ in COMMUNITY] + [ex["name"] for ex in examples]
+    same, differ = [], []
+    for n in names:
+        c = compare_with_previous(n, load_summary(n))
+        if c == "same":
+            same.append(n)
+        elif c:
+            differ.append(n)
+    prev = f"`{PREVIOUS[1]['access_om3_module']}` (tested {PREVIOUS[1].get('date', '?')})"
+    text = (f"Against {prev}, {len(same)} of {len(same) + len(differ)} runs that worked in both "
+            f"give identical answers")
+    if differ:
+        text += "; these changed: " + ", ".join(f"`{n}`" for n in differ) + \
+                " (see the run's page)"
+    return text + "."
+
+
 n_ok = sum(1 for ex in examples if (load_summary(ex["name"]) or {}).get("ok"))
 index = open(os.path.join(HERE, "templates", "how_they_were_run.md.in")).read()
 index = (index
@@ -676,6 +754,7 @@ index = (index
               .replace("@WEBSITE_COMMIT8@", environment.get("website_commit", "")[:8])
               .replace("@WEBSITE_COMMIT@", environment.get("website_commit", ""))
               .replace("@PAGES_COMMIT8@", PAGES_COMMIT[:8]).replace("@PAGES_COMMIT@", PAGES_COMMIT)
+              .replace("@RELEASE_COMPARISON@", release_comparison_text())
               .replace("@REPO_URL@", REPO_URL))
 open(os.path.join(DOCS, "pages", "configurations", "how-they-were-run.md"), "w").write(index)
 # This page used to describe the MOM6 examples only; keep its URL working for old links.
