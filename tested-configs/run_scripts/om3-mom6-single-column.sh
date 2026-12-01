@@ -31,7 +31,7 @@ if [ ! -d "$SCM_DIR/.git" ]; then
 fi
 cd "$SCM_DIR"
 git -c advice.detachedHead=false checkout "$CONFIG_COMMIT"
-git checkout -- config.yaml          # start from the repository's config.yaml every time
+git checkout -- config.yaml data_table   # start from the repository's files every time
 
 # ---- 2. Small changes to config.yaml ------------------------------------------
 # - use the current ACCESS-OM3 release (the repository names access-om3/2026.03.000);
@@ -46,6 +46,15 @@ project: $PROJECT
 experiment: om3-mom6-single-column
 laboratory: $LAB
 EOF
+
+# ---- 2b. Zero runoff fluxes for the WOMBATlite tracers ------------------------
+# The datm/drof forcing supplies no nutrient/carbon runoff. MOM6 in ACCESS-OM3 2026.05.004
+# used zero for these fluxes without saying so; from 2026.11.000 it stops with
+#   FATAL: mom_import: The input field runoff_alk_runoff_atm ... is neither provided by
+#   the coupler nor overridden from the data_table
+# The repository's data_table already has the zero-flux overrides, commented out:
+# switch them on. This gives the same physics as the 2026.05.004 run.
+sed -i -E 's|^# ("OCN", "runoff_(no3\|det\|dic\|alk)_flux_ice_ocn")|\1|' data_table
 
 # ---- 3. Run it (one model year, as set in nuopc.runconfig) ---------------------
 module use /g/data/vk83/modules
