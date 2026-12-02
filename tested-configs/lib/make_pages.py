@@ -111,10 +111,11 @@ def compare_with_previous(name, s):
     one committed for the previous release (both must come from successful runs)."""
     if not PREVIOUS or not s or not s.get("ok"):
         return None
-    stats = s.get("stats_file", "ocean.stats")
+    # summarise_run.py stores the energy file as results/<name>/ocean.stats whatever ENERGYFILE
+    # calls it in the run (e.g. "timestats" for MESO_025_23L)
     old_summary = _git_show(PREVIOUS[0], f"results/{name}/summary.json")
-    old = _git_show(PREVIOUS[0], f"results/{name}/{stats}")
-    new_path = os.path.join(HERE, "results", name, stats)
+    old = _git_show(PREVIOUS[0], f"results/{name}/ocean.stats")
+    new_path = os.path.join(HERE, "results", name, "ocean.stats")
     if not old or not old_summary or not json.loads(old_summary).get("ok") or not os.path.exists(new_path):
         return None
     new = open(new_path).read()
