@@ -12,8 +12,8 @@
  "ok": true,
  "exe": {
   "access-om3-MOM6": {
-   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.002-26wbxupakyegbkd366xjob3d7do5maoj/bin/access-om3-MOM6",
-   "md5": "6656aea8e7ba5d4a4dd6e215fe6efdd3"
+   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.004-jv62ykkwmkabyguqufzngouheeoqoevx/bin/access-om3-MOM6",
+   "md5": "84db9afd195632697d2cff472956d368"
   }
  },
  "inputs": {
@@ -110,25 +110,25 @@
    "md5": "b06bb6902d518887a30fb6154989c7ea"
   }
  },
- "config_yaml": "# Payu configuration\n\n# If submitting to a different project to your default, uncomment line below \n# and change project code as appropriate; also set shortpath below\n# project: x77\n# Force payu to always find, and save, files in this scratch project directory\n# shortpath: /scratch/v45\n\n# Model software version\nmodules:\n    use:\n        - /g/data/vk83/modules\n    load:\n        - access-om3/2026.05.004\n\nqueue: normalsr\nncpus: 2\nwalltime: 1:00:00\njobname: single_column\n\nmodel: access-om3\nexe: access-om3-MOM6\ninput:\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/mosaic/share/2024.05.08/grid_spec.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/vertical/global.25km/2026.03.16/ocean_vgrid.nc\n    - /g/data/vk83/configurations/inputs/access-om3/mom/initial_conditions/global.25km/2025.10.24/woa23_ts_01_mom.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-datm-ESMFmesh.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-drof-ESMFmesh.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/wombat/initial_conditions/share/2026.05.07/wombatlite_ic.nc\n    - /g/data/vk83/prerelease/configurations/inputs/JRA-55/RYF/v1-6/2026.04.15\n    - ./INPUT\n\nrunlog: false\nmetadata: \n    enable: false\nmanifest:\n  reproduce:\n    exe: false\n\nplatform:\n    nodesize: 104\n    nodemem: 512\n\ncollate: false\n\nuserscripts:\n    archive: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/archive.sh\n\nqsub_flags: -W umask=027\n\nrestart_freq: 1YS\npayu_minimum_version: 1.2.0\n\n\n# added by om3-mom6-single-column.sh\nproject: tm70\nexperiment: om3-mom6-single-column\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n",
+ "config_yaml": "# Payu configuration\n\n# If submitting to a different project to your default, uncomment line below \n# and change project code as appropriate; also set shortpath below\n# project: x77\n# Force payu to always find, and save, files in this scratch project directory\n# shortpath: /scratch/v45\n\n# Model software version\nmodules:\n    use:\n        - /g/data/vk83/modules\n    load:\n        - access-om3/2026.11.000\n\nqueue: normalsr\nncpus: 2\nwalltime: 1:00:00\njobname: single_column\n\nmodel: access-om3\nexe: access-om3-MOM6\ninput:\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/mosaic/share/2024.05.08/grid_spec.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/vertical/global.25km/2026.03.16/ocean_vgrid.nc\n    - /g/data/vk83/configurations/inputs/access-om3/mom/initial_conditions/global.25km/2025.10.24/woa23_ts_01_mom.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-datm-ESMFmesh.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-drof-ESMFmesh.nc\n    - /g/data/vk83/prerelease/configurations/inputs/access-om3/wombat/initial_conditions/share/2026.05.07/wombatlite_ic.nc\n    - /g/data/vk83/prerelease/configurations/inputs/JRA-55/RYF/v1-6/2026.04.15\n    - ./INPUT\n\nrunlog: false\nmetadata: \n    enable: false\nmanifest:\n  reproduce:\n    exe: false\n\nplatform:\n    nodesize: 104\n    nodemem: 512\n\ncollate: false\n\nuserscripts:\n    archive: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/archive.sh\n\nqsub_flags: -W umask=027\n\nrestart_freq: 1YS\npayu_minimum_version: 1.2.0\n\n\n# added by om3-mom6-single-column.sh\nproject: tm70\nexperiment: om3-mom6-single-column\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n",
  "env": {
   "LD_LIBRARY_PATH": "/apps/openmpi/4.1.7/lib:/apps/openmpi/4.1.7/lib/profilers",
-  "LOADEDMODULES": "access3-share/2026.03.002-eale5gm:access-cice/CICE6.6.3-2-huasrvo:access-mocsy/2025.07.002-saj7rvh:access-generic-tracers/2026.09.000-e3zb3ez:access-mom6/2026.05.003-ld7hklz:access-ww3/2026.03.001-bjzidie:access3/2026.03.002-26wbxup:access-om3/2026.05.004:pbs:openmpi/4.1.7",
-  "OMPI_MCA_orte_tmpdir_base": "/jobfs/183150773.gadi-pbs",
+  "LOADEDMODULES": "openmpi/4.1.7:access3-share/2026.03.004-4lwyvn5:access-cice/CICE6.6.3-2026.11.0-vyg4k3r:access-mocsy/2025.07.002-a4hpk6v:access-generic-tracers/2026.10.000-isy5g3g:access-mom6/2026.11.000-waepi33:access-ww3/2026.03.002-hmsubz2:access3/2026.03.004-jv62ykk:access-om3/2026.11.000:pbs",
+  "OMPI_MCA_orte_tmpdir_base": "/jobfs/185719839.gadi-pbs",
   "PAYU_TELEMETRY_ENV_VERSION": "1.3.6_1",
   "PBS_NCI_NCPUS_PER_NODE": "104",
   "PBS_NCPUS": "2",
   "PBS_QUEUE": "normalsr-exec"
  },
  "pbs": {
-  "Job Id": "183150773.gadi-pbs",
+  "Job Id": "185719839.gadi-pbs",
   "Exit Status": "0",
-  "Service Units": "0.48",
+  "Service Units": "0.54",
   "NCPUs Requested": "2",
-  "Walltime Used": "00:07:16",
+  "Walltime Used": "00:08:05",
   "Memory Used": "8.0GB"
  },
- "pbs_log": "single_column.o183150773",
+ "pbs_log": "single_column.o185719839",
  "key_params": {
   "NIGLOBAL": "2",
   "NJGLOBAL": "2",
@@ -228,6 +228,6 @@
   "access-om3.mom6.3d.zsp3d.1day.mean.1900.nc": 474612,
   "access-om3.mom6.static.nc": 26368,
   "ocean.stats.nc": 977484,
-  "ocean_geometry.nc": 20432
+  "ocean_geometry.nc": 21192
  }
 }

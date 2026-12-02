@@ -4,7 +4,7 @@ Every configuration on this website, both the COSIMA community ones and the MOM6
 was run in the same way:
 
 - on NCI Gadi, with a **prebuilt executable from the ACCESS-OM3 release**
-  (`access-om3/2026.05.004`): the MOM6 ocean-only `mom6-solo`, or the coupled `access-om3-MOM6` for
+  (`access-om3/2026.11.000`): the MOM6 ocean-only `mom6-solo`, or the coupled `access-om3-MOM6` for
   the ACCESS-OM3 single column; so nobody has to compile MOM6;
 - with [payu](https://payu.readthedocs.io), from **one script per configuration**, shown in
   full on that configuration's page;
@@ -12,7 +12,7 @@ was run in the same way:
 
 To run one yourself, see the [quick start](../index.md#quick-start).
 
-**Last test:** 2026-11-04. 49 of 57 MOM6-example runs completed successfully; the
+**Last test:** 2026-12-02. 49 of 57 MOM6-example runs completed successfully; the
 status of every run is in the tables on the [Overview](Overview.md).
 
 --8<-- "tested-configs/templates/claude_caveat.md"
@@ -21,14 +21,14 @@ status of every run is in the tables on the [Overview](Overview.md).
 
 | What | Version used |
 |---|---|
-| ACCESS-OM3 release | [`access-om3/2026.05.004`](https://github.com/ACCESS-NRI/ACCESS-OM3/releases) |
-| MOM6 component module | `access-mom6/2026.05.003-ld7hklz` |
-| MOM6 source code | `ACCESS-NRI/MOM6 2026.05.003 d11a149ccba676d524312328f7eb62560a156dc3` ([ACCESS-NRI/MOM6](https://github.com/ACCESS-NRI/MOM6)) |
-| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo` |
-| Executable md5 | `4785d157c76c30d8d01baf7d0f69d218` |
+| ACCESS-OM3 release | [`access-om3/2026.11.000`](https://github.com/ACCESS-NRI/ACCESS-OM3/releases) |
+| MOM6 component module | `access-mom6/2026.11.000-waepi33` |
+| MOM6 source code | `ACCESS-NRI/MOM6 2026.11.000 67ac459a870372751cf0b15bbd1b49614139d43a` ([ACCESS-NRI/MOM6](https://github.com/ACCESS-NRI/MOM6)) |
+| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo` |
+| Executable md5 | `18eeec8ff65db2737c592497e705f0f1` |
 | payu | `payu 1.3.6_1` |
 | MOM6-examples | [`c1730b8e`](https://github.com/NOAA-GFDL/MOM6-examples/commit/c1730b8efe16cf7f12fc8db588115cae50f3e802) (branch `dev/gfdl`) |
-| Scripts (this repository) | runs: [`0bf2ffcf`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/0bf2ffcfef6199dd6461cbbc64d2bdaf06f3d671/tested-configs); pages: [`31427534`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs) |
+| Scripts (this repository) | runs: [`04cf9cc3`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/04cf9cc3d9484193b4b1a56f0e7b1fae6476400c/tested-configs); pages: [`07ca3c7b`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs) |
 
 Each configuration's page also lists the md5 hash of every input file (from payu's
 manifests), the run-time environment and the PBS resources used.
@@ -38,12 +38,12 @@ manifests), the run-time environment and the PBS resources used.
 ### MOM6 examples
 
 All MOM6 examples use the same script template
-([`templates/run_example.sh.in`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/templates/run_example.sh.in)),
+([`templates/run_example.sh.in`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/templates/run_example.sh.in)),
 filled in with the example's name, cores and walltime from `examples.txt`. Each script:
 
 1. clones `MOM6-examples` (configuration files only) at the tested commit;
 2. links the shared input data in `/g/data/ol01` (see [About the input data](#about-the-input-data));
-3. writes a payu `config.yaml` that uses `mom6-solo` from the `access-om3/2026.05.004` module;
+3. writes a payu `config.yaml` that uses `mom6-solo` from the `access-om3/2026.11.000` module;
 4. runs `payu run`. Output appears in
    `/scratch/<your-project>/$USER/mom6-examples/archive/<example>/output000/`.
 
@@ -90,33 +90,38 @@ the anu-tub repository; for ISOMIP+, Claire Yung's own run; for the ACCESS-OM3 s
 one committed in om3-mom6-single-column. The differences (renamed, new
 or removed parameters, changed defaults) are listed on each page, because they show where
 the ACCESS-OM3 MOM6 version behaves differently from the one the configuration was
-written for. We did **not** compare answers bit-for-bit.
+written for. We do not compare answers with GFDL's runs.
+
+**Answers compared with the previous release:** each run's energy file is compared,
+byte for byte, with the one committed for the previous ACCESS-OM3 release that was
+tested (the git history of `tested-configs/results/` keeps every tested release).
+Against `access-om3/2026.05.004` (tested 2026-11-04), 50 of 51 runs that worked in both give identical answers; these changed: `isomip-plus-ocean0` (see the run's page).
 
 **Domain, forcing and output:** each successful run's page shows the output of the notebook
-[`notebooks/explore_run.ipynb`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/notebooks/explore_run.ipynb),
+[`notebooks/explore_run.ipynb`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/notebooks/explore_run.ipynb),
 run on that run's output folder. It plots only files MOM6 wrote during the run: the bottom
 depth, the initial state, any surface forcing saved in the diagnostics, the energy and CFL
 number through the run, and the final state.
 
 ## The pipeline
 
-The scripts live in [`tested-configs/`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs). The links below are to the versions that wrote these pages (commit `31427534`); the runs themselves were started with the scripts at commit `0bf2ffcf`.
+The scripts live in [`tested-configs/`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/tree/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs). The links below are to the versions that wrote these pages (commit `07ca3c7b`); the runs themselves were started with the scripts at commit `04cf9cc3`.
 
 | File | Purpose |
 |---|---|
-| [`versions.env`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/versions.env) | pinned versions: MOM6-examples commit, ACCESS-OM3 module, payu module, data path |
-| [`examples.txt`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/examples.txt) | which MOM6 examples to run, with how many cores and what walltime |
-| [`templates/run_example.sh.in`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/templates/run_example.sh.in) | the commented run script that every MOM6-example page embeds |
-| [`lib/make_run_scripts.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/make_run_scripts.sh) | writes `run_scripts/<example>.sh` from that template |
-| [`run_scripts/anu-tub.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/run_scripts/anu-tub.sh), [`run_scripts/isomip-plus-ocean0.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/run_scripts/isomip-plus-ocean0.sh), [`run_scripts/om3-mom6-single-column.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/run_scripts/om3-mom6-single-column.sh) | the hand-written scripts for the COSIMA community configurations |
-| [`regenerate_all.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/regenerate_all.sh) | does everything: write scripts, run, wait, summarise, run the notebooks, write pages |
-| [`lib/record_environment.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/record_environment.sh) | records the executable, its md5, the MOM6 source, payu version and the date |
-| [`lib/summarise_run.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/summarise_run.py) | checks a run (`ocean.stats`), reads payu manifests (md5 hashes) and the run's parameters |
-| [`lib/run_notebooks.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/run_notebooks.sh) | runs [`notebooks/explore_run.ipynb`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/notebooks/explore_run.ipynb) on each successful run (papermill) |
-| [`lib/run_in_pbs.pbs`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/run_in_pbs.pbs) | runs a command in a PBS job (used for the notebooks) |
-| [`lib/param_diff.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/param_diff.py) | the "Parameters compared with the reference" tables |
-| [`lib/make_pages.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/lib/make_pages.py) | writes these pages from `results/*/summary.json` |
-| [`build/build_mom6_solo.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/build/build_mom6_solo.sh), [`build/compare_with_release.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/tested-configs/build/compare_with_release.sh) | build your own `mom6-solo` and check it matches the release |
+| [`versions.env`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/versions.env) | pinned versions: MOM6-examples commit, ACCESS-OM3 module, payu module, data path |
+| [`examples.txt`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/examples.txt) | which MOM6 examples to run, with how many cores and what walltime |
+| [`templates/run_example.sh.in`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/templates/run_example.sh.in) | the commented run script that every MOM6-example page embeds |
+| [`lib/make_run_scripts.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/make_run_scripts.sh) | writes `run_scripts/<example>.sh` from that template |
+| [`run_scripts/anu-tub.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/run_scripts/anu-tub.sh), [`run_scripts/isomip-plus-ocean0.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/run_scripts/isomip-plus-ocean0.sh), [`run_scripts/om3-mom6-single-column.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/run_scripts/om3-mom6-single-column.sh) | the hand-written scripts for the COSIMA community configurations |
+| [`regenerate_all.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/regenerate_all.sh) | does everything: write scripts, run, wait, summarise, run the notebooks, write pages |
+| [`lib/record_environment.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/record_environment.sh) | records the executable, its md5, the MOM6 source, payu version and the date |
+| [`lib/summarise_run.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/summarise_run.py) | checks a run (`ocean.stats`), reads payu manifests (md5 hashes) and the run's parameters |
+| [`lib/run_notebooks.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/run_notebooks.sh) | runs [`notebooks/explore_run.ipynb`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/notebooks/explore_run.ipynb) on each successful run (papermill) |
+| [`lib/run_in_pbs.pbs`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/run_in_pbs.pbs) | runs a command in a PBS job (used for the notebooks) |
+| [`lib/param_diff.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/param_diff.py) | the "Parameters compared with the reference" tables |
+| [`lib/make_pages.py`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/lib/make_pages.py) | writes these pages from `results/*/summary.json` |
+| [`build/build_mom6_solo.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/build/build_mom6_solo.sh), [`build/compare_with_release.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/tested-configs/build/compare_with_release.sh) | build your own `mom6-solo` and check it matches the release |
 
 To re-test everything with a new ACCESS-OM3 release, edit `versions.env` and run
 `PROJECT=<proj> ./regenerate_all.sh` from a login node.
@@ -130,7 +135,7 @@ scripts ran exactly as shown.
 
 `/g/data/ol01/access-iom3-configs/mom6exampledata/` holds GFDL's MOM6-examples data
 tarballs (downloaded with
-[`scripts/grab_mom6examples_data.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/31427534453fb2304744b9a19fb0b54a15b13de9/scripts/grab_mom6examples_data.sh)),
+[`scripts/grab_mom6examples_data.sh`](https://github.com/ACCESS-Community-Hub/access-idealised-configs/blob/07ca3c7bfeb8607af41e4aa5209e064b2a685ba7/scripts/grab_mom6examples_data.sh)),
 and its `backup/` sub-directory holds them **unpacked**. The examples' `INPUT/` links expect
 the unpacked layout (e.g. `.datasets/global/siena_201204/INPUT/...`), so `.datasets`
 must point at `.../mom6exampledata/backup`, not at the directory of tarballs. The run

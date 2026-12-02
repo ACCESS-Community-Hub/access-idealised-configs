@@ -73,7 +73,7 @@ From `ocean.stats.nc`: 366 records; time axis in days.
 ## Final state
 
 
-`thetao` at the last record of `access-om3.mom6.3d.thetao.1day.mean.1900.nc` (average over the last output interval).
+`zsp3d` at the last record of `access-om3.mom6.3d.zsp3d.1day.mean.1900.nc` (average over the last output interval).
 
 
 

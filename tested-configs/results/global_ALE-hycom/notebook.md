@@ -82,7 +82,7 @@ From `ocean.stats.nc`: 3 records; time axis in days.
 ## Final state
 
 
-`SSH` at the last record of `surface.nc` (snapshot).
+`Kd_interface` at the last record of `visc.nc` (average over the last output interval).
 
 
 

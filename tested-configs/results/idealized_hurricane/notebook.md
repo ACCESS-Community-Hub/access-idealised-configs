@@ -78,7 +78,7 @@ From `ocean.stats.nc`: 2 records; time axis in days.
 ## Final state
 
 
-`temp` at the last record of `prog.nc` (average over the last output interval).
+`Kv_u` at the last record of `visc.nc` (average over the last output interval).
 
 
 

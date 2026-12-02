@@ -1,5 +1,5 @@
 !!! success "Tested: this configuration runs"
-    Ran on Gadi on 2026-11-04 with `access-om3/2026.05.004` (`mom6-solo`) and `payu/1.3.6_1`: 2 cores, walltime used 00:07:16, 0.48 SU.
+    Ran on Gadi on 2026-12-02 with `access-om3/2026.11.000` (`mom6-solo`) and `payu/1.3.6_1`: 2 cores, walltime used 00:08:05, 0.54 SU.
 
 ### What we got
 
@@ -11,6 +11,8 @@ Last lines of `ocean.stats`:
   8735,  693499.000,     0, En 4.2839949271770052E-06, CFL  0.00404, SL  1.0691E-01, M 7.69526E+16, S 35.2852, T  4.6865, Me  7.14E-18, Se  6.65E-15, Te  1.27E-15
   8759,  693500.000,     0, En 3.5697553201165393E-06, CFL  0.00248, SL  1.0497E-01, M 7.69525E+16, S 35.2852, T  4.6864, Me  4.72E-18, Se  9.98E-15, Te -3.33E-15
 ```
+
+Compared with the previous tested release, `access-om3/2026.05.004` (tested 2026-11-04): `ocean.stats` is **identical**, bit for bit, so the answers did not change.
 
 ### Domain, forcing and output
 
@@ -90,7 +92,7 @@ From `ocean.stats.nc`: 366 records; time axis in days.
 #### Final state
 
 
-`thetao` at the last record of `access-om3.mom6.3d.thetao.1day.mean.1900.nc` (average over the last output interval).
+`zsp3d` at the last record of `access-om3.mom6.3d.zsp3d.1day.mean.1900.nc` (average over the last output interval).
 
 
 
@@ -110,17 +112,17 @@ From `ocean.stats.nc`: 366 records; time axis in days.
 |---|---|
 | Configuration | [ACCESS-Community-Hub/om3-mom6-single-column](https://github.com/ACCESS-Community-Hub/om3-mom6-single-column) `9a8310b0` (branch `jra_ryf+wombatlite`) |
 | Executable | `access-om3-MOM6` (coupled ACCESS-OM3, not `mom6-solo`) |
-| ACCESS-OM3 module | `access-om3/2026.05.004` |
-| MOM6 source code | `ACCESS-NRI/MOM6 2026.05.003 d11a149ccba676d524312328f7eb62560a156dc3` |
-| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.002-26wbxupakyegbkd366xjob3d7do5maoj/bin/access-om3-MOM6` |
-| Executable md5 | `6656aea8e7ba5d4a4dd6e215fe6efdd3` |
+| ACCESS-OM3 module | `access-om3/2026.11.000` |
+| MOM6 source code | `ACCESS-NRI/MOM6 2026.11.000 67ac459a870372751cf0b15bbd1b49614139d43a` |
+| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access3-2026.03.004-jv62ykkwmkabyguqufzngouheeoqoevx/bin/access-om3-MOM6` |
+| Executable md5 | `84db9afd195632697d2cff472956d368` |
 | payu | `1.3.6_1` (module `payu/1.3.6_1`) |
-| Date tested | 2026-11-04 |
-| PBS Job Id | `183150773.gadi-pbs` |
+| Date tested | 2026-12-02 |
+| PBS Job Id | `185719839.gadi-pbs` |
 | PBS Exit Status | `0` |
-| PBS Service Units | `0.48` |
+| PBS Service Units | `0.54` |
 | PBS NCPUs Requested | `2` |
-| PBS Walltime Used | `00:07:16` |
+| PBS Walltime Used | `00:08:05` |
 | PBS Memory Used | `8.0GB` |
 
 ??? info "Input files and md5 hashes (from payu `manifests/input.yaml`)"
@@ -154,8 +156,8 @@ From `ocean.stats.nc`: 366 records; time axis in days.
     | Variable | Value |
     |---|---|
     | `LD_LIBRARY_PATH` | `/apps/openmpi/4.1.7/lib:/apps/openmpi/4.1.7/lib/profilers` |
-    | `LOADEDMODULES` | `access3-share/2026.03.002-eale5gm:access-cice/CICE6.6.3-2-huasrvo:access-mocsy/2025.07.002-saj7rvh:access-generic-tracers/2026.09.000-e3zb3ez:access-mom6/2026.05.003-ld7hklz:access-ww3/2026.03.001-bjzidie:access3/2026.03.002-26wbxup:access-om3/2026.05.004:pbs:openmpi/4.1.7` |
-    | `OMPI_MCA_orte_tmpdir_base` | `/jobfs/183150773.gadi-pbs` |
+    | `LOADEDMODULES` | `openmpi/4.1.7:access3-share/2026.03.004-4lwyvn5:access-cice/CICE6.6.3-2026.11.0-vyg4k3r:access-mocsy/2025.07.002-a4hpk6v:access-generic-tracers/2026.10.000-isy5g3g:access-mom6/2026.11.000-waepi33:access-ww3/2026.03.002-hmsubz2:access3/2026.03.004-jv62ykk:access-om3/2026.11.000:pbs` |
+    | `OMPI_MCA_orte_tmpdir_base` | `/jobfs/185719839.gadi-pbs` |
     | `PAYU_TELEMETRY_ENV_VERSION` | `1.3.6_1` |
     | `PBS_NCI_NCPUS_PER_NODE` | `104` |
     | `PBS_NCPUS` | `2` |
@@ -176,7 +178,7 @@ From `ocean.stats.nc`: 366 records; time axis in days.
         use:
             - /g/data/vk83/modules
         load:
-            - access-om3/2026.05.004
+            - access-om3/2026.11.000
 
     queue: normalsr
     ncpus: 2

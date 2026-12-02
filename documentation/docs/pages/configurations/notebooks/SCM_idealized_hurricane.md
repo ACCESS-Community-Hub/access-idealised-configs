@@ -176,6 +176,10 @@ def pick_field(ds):
     for v in ("temp", "Temp", "thetao", "salt", "Salt", "so", "e", "h", "u", "SSH", "ave_ssh", "zos"):
         if v in ds and ds[v].size > 1 and float(ds[v].max() - ds[v].min()) > 0:
             return v
+    # otherwise the first field on the model grid that varies (e.g. a passive tracer such as tr1)
+    for v, da in ds.data_vars.items():
+        if HORIZ & set(da.dims) and da.size > 1 and da.dtype.kind == "f" and float(da.max() - da.min()) > 0:
+            return v
     return None
 ```
 
@@ -357,7 +361,8 @@ last = None
 for f in reversed(diag_files):
     ds = open_nc(f)
     v = field if (field and field in ds) else pick_field(ds)
-    if v:
+    # skip time-independent fields (e.g. geolon in a static file that FMS gives a length-1 time axis)
+    if v and tdim(ds) in ds[v].dims:
         last = (f, ds, v)
         break
 if last:
@@ -372,7 +377,7 @@ else:
 ```
 
 
-`temp` at the last record of `prog.nc` (snapshot).
+`Kd_interface` at the last record of `visc.nc` (average over the last output interval).
 
 
 

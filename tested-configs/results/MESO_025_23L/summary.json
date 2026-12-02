@@ -12,8 +12,8 @@
  "ok": true,
  "exe": {
   "mom6-solo": {
-   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo",
-   "md5": "4785d157c76c30d8d01baf7d0f69d218"
+   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo",
+   "md5": "18eeec8ff65db2737c592497e705f0f1"
   }
  },
  "inputs": {
@@ -46,25 +46,25 @@
    "md5": "d09d88feb2d1129e2f5bde57e906cdb6"
   }
  },
- "config_yaml": "# payu configuration for MOM6-examples/ocean_only/MESO_025_23L (written by MESO_025_23L.sh)\nproject: tm70\nqueue: normalsr          # mom6-solo is compiled for Sapphire Rapids nodes\nncpus: 288\nwalltime: 01:00:00\njobname: MESO_025_23L\nexperiment: MESO_025_23L\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo           # found on PATH once the module below is loaded\ninput: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/MOM6-examples/ocean_only/MESO_025_23L/INPUT\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.05.004\n\nstorage:                 # vk83: executable, ol01: input data\n  gdata:\n    - vk83\n    - ol01\n\ncollate: false           # mom6 writes un-split netCDF files when IO_LAYOUT = 1,1\nrunlog: false            # don't commit run logs into the MOM6-examples clone\nmetadata:\n  enable: false\n",
+ "config_yaml": "# payu configuration for MOM6-examples/ocean_only/MESO_025_23L (written by MESO_025_23L.sh)\nproject: tm70\nqueue: normalsr          # mom6-solo is compiled for Sapphire Rapids nodes\nncpus: 288\nwalltime: 01:00:00\njobname: MESO_025_23L\nexperiment: MESO_025_23L\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo           # found on PATH once the module below is loaded\ninput: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/MOM6-examples/ocean_only/MESO_025_23L/INPUT\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.11.000\n\nstorage:                 # vk83: executable, ol01: input data\n  gdata:\n    - vk83\n    - ol01\n\ncollate: false           # mom6 writes un-split netCDF files when IO_LAYOUT = 1,1\nrunlog: false            # don't commit run logs into the MOM6-examples clone\nmetadata:\n  enable: false\n",
  "env": {
   "LD_LIBRARY_PATH": "/apps/openmpi/4.1.7/lib:/apps/openmpi/4.1.7/lib/profilers",
-  "LOADEDMODULES": "access3-share/2026.03.002-eale5gm:access-cice/CICE6.6.3-2-huasrvo:access-mocsy/2025.07.002-saj7rvh:access-generic-tracers/2026.09.000-e3zb3ez:access-mom6/2026.05.003-ld7hklz:access-ww3/2026.03.001-bjzidie:access3/2026.03.002-26wbxup:access-om3/2026.05.004:pbs:openmpi/4.1.7",
-  "OMPI_MCA_orte_tmpdir_base": "/jobfs/183115248.gadi-pbs",
+  "LOADEDMODULES": "openmpi/4.1.7:access3-share/2026.03.004-4lwyvn5:access-cice/CICE6.6.3-2026.11.0-vyg4k3r:access-mocsy/2025.07.002-a4hpk6v:access-generic-tracers/2026.10.000-isy5g3g:access-mom6/2026.11.000-waepi33:access-ww3/2026.03.002-hmsubz2:access3/2026.03.004-jv62ykk:access-om3/2026.11.000:pbs",
+  "OMPI_MCA_orte_tmpdir_base": "/jobfs/185718752.gadi-pbs",
   "PAYU_TELEMETRY_ENV_VERSION": "1.3.6_1",
   "PBS_NCI_NCPUS_PER_NODE": "104",
   "PBS_NCPUS": "312",
   "PBS_QUEUE": "normalsr-exec"
  },
  "pbs": {
-  "Job Id": "183115248.gadi-pbs",
+  "Job Id": "185718752.gadi-pbs",
   "Exit Status": "0",
-  "Service Units": "13.69",
+  "Service Units": "15.25",
   "NCPUs Requested": "312",
-  "Walltime Used": "00:01:19",
-  "Memory Used": "92.63GB"
+  "Walltime Used": "00:01:28",
+  "Memory Used": "91.72GB"
  },
- "pbs_log": "MESO_025_23L.o183115248",
+ "pbs_log": "MESO_025_23L.o185718752",
  "key_params": {
   "NIGLOBAL": "1440",
   "NJGLOBAL": "450",
@@ -89,7 +89,6 @@
  },
  "param_changes": {
   "added": [
-   "ADVECTION_SCHEME_VARIANCE_UNDERFLOW",
    "BACKSCAT_EBT_POWER",
    "BMLD_EN_VALS",
    "BML_NONBOUSINESQ",
@@ -97,14 +96,19 @@
    "BT_ADJ_CORR_MASS_SRC",
    "BT_LINEAR_FREQ_DRAG",
    "CALCULATE_SAL",
+   "CDRAG_MAP",
+   "CFL_REPORT_FOLLOW",
+   "CONT_USE_H_MARG_MIN",
    "CORRECTION_INTXPA",
    "DIAG_REMAPPING_USE_OM4_SUBCELLS",
    "DO_BRINE_PLUME",
    "DO_SKEB",
    "DRAG_DIFFUSIVITY_ANSWER_DATE",
+   "DTBT_RESTART_BUG",
    "DT_TRACER_ADVECT",
    "DZ_BBL_AVG_MIN",
    "ENABLE_BUGS_BY_DEFAULT",
+   "ENSEMBLE_APPENDIX_PREFIX",
    "FPMIX",
    "FRICTWORK_BUG",
    "GEOM_FILE",
@@ -119,8 +123,12 @@
    "MASS_WEIGHT_IN_PGF_VANISHED_ONLY",
    "MASS_WEIGHT_IN_PRESSURE_GRADIENT_TOP",
    "NONBLOCKING_P_SURF_BUG",
+   "NUM_DIAG_DOWNSAMP_LEV",
+   "OBC_SPECIFIED_STRAIN_BUG",
+   "READ_MEAN_SEA_LEVEL",
    "RESET_INTXPA_INTEGRAL",
    "RESET_INTXPA_INTEGRAL_FLATTEST",
+   "RESTART_STAGGERED_CHECKSUMS_BUG",
    "RESTART_SYMMETRIC_CHECKSUMS",
    "RESTART_UNSIGNED_ZEROS",
    "RESTORE_FLUX_RHO",
@@ -129,6 +137,8 @@
    "SET_DTBT_USE_BT_CONT",
    "SPLIT_RK2B",
    "SSH_IN_EOS_PRESSURE_FOR_PGF",
+   "STOCHASTICS_ANSWER_DATE",
+   "SYMMETRIC_DOWNSAMPLE_SUMS",
    "TFREEZE_S_IS_PRACS",
    "TFREEZE_T_IS_POTT",
    "TIDAL_SAL_FLATHER",
@@ -142,7 +152,7 @@
    "USE_INDEX_DIAGNOSTIC_AXES",
    "USE_LEITHY",
    "USE_MARBL_TRACERS",
-   "USE_UH_PARTICLES",
+   "USE_THICKNESS_DIFFUSE_ANN",
    "USE_WRIGHT_2ND_DERIV_BUG",
    "USE_ZB2020",
    "USTAR_GUSTLESS_BUG",
@@ -181,6 +191,10 @@
     "3*0.0",
     "25.0, 2500.0, 2.5E+05"
    ],
+   "SET_VISC_ANSWER_DATE": [
+    "99991231",
+    "20260703"
+   ],
    "USE_POROUS_BARRIER": [
     "True",
     "False"
@@ -191,8 +205,8 @@
   "MOM_IC.nc": 1717362184,
   "Vertical_coordinate.nc": 1464,
   "ave_prog.nc": 300896740,
-  "forcing.nc": 15610788,
-  "ocean_geometry.nc": 98681792,
+  "forcing.nc": 15610796,
+  "ocean_geometry.nc": 119448600,
   "ocean_static.nc": 38984548,
   "prog.nc": 2624528,
   "timestats.nc": 7260

@@ -1,7 +1,7 @@
 # tides_025
 
 !!! failure "Run status: :x: did not run"
-    Tested on 2026-11-04 with `access-om3/2026.05.004`. Needs the OM4 1/4° grid files (`ocean_hgrid.nc`, `ocean_topog.nc`, `All_edits.nc`) in `INPUT/`, which the repository does not link (`set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc`).
+    Tested on 2026-12-02 with `access-om3/2026.11.000`. Needs the OM4 1/4° grid files (`ocean_hgrid.nc`, `ocean_topog.nc`, `All_edits.nc`) in `INPUT/`, which the repository does not link (`set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc`).
 
 
 !!! abstract "Description (as on the Overview)"
@@ -33,37 +33,37 @@ where `tides_025.sh` is the script below (click to expand; copy button top-right
 
 ??? failure "End of the error log"
     ```text
-    FATAL from PE   103:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
+    FATAL from PE    11:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
+    FATAL from PE    18:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
     FATAL from PE     1:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
     FATAL from PE     2:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
-    FATAL from PE     3:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
-    FATAL from PE     4:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
+    FATAL from PE    33:  set_grid_metrics_from_mosaic: Unable to open INPUT/ocean_hgrid.nc
     ...
-    mom6-solo          0000000000412A4E  Unknown               Unknown  Unknown
+    mom6-solo          00000000004132BE  Unknown               Unknown  Unknown
     Image              PC                Routine            Line        Source             
-    mom6-solo          000000000183E5BB  mpp_error_basic            80  mpp_util_mpi.inc
-    mom6-solo          00000000006C2AE6  mom_error                 180  MOM_error_handler.F90
-    mom6-solo          000000000075D53E  set_grid_metrics_         204  MOM_grid_initialize.F90
-    mom6-solo          000000000075BFAD  set_grid_metrics           92  MOM_grid_initialize.F90
-    mom6-solo          000000000075A117  mom_initialize_fi          82  MOM_fixed_initialization.F90
-    mom6-solo          0000000000466C8A  initialize_mom           2881  MOM.F90
-    mom6-solo          00000000004387C5  mom6                      284  MOM_driver.F90
-    mom6-solo          0000000000412B2D  Unknown               Unknown  Unknown
-    libc-2.28.so       000014AECA50F865  __libc_start_main     Unknown  Unknown
-    mom6-solo          0000000000412A4E  Unknown               Unknown  Unknown
+    mom6-solo          00000000019BD3DF  Unknown               Unknown  Unknown
+    mom6-solo          00000000006F8816  mom_error                 182  MOM_error_handler.F90
+    mom6-solo          00000000007982BE  set_grid_metrics_         204  MOM_grid_initialize.F90
+    mom6-solo          0000000000796D2D  set_grid_metrics           92  MOM_grid_initialize.F90
+    mom6-solo          000000000079481A  mom_initialize_fi          78  MOM_fixed_initialization.F90
+    mom6-solo          000000000046ACED  initialize_mom           3018  MOM.F90
+    mom6-solo          0000000000439068  mom6                      284  MOM_driver.F90
+    mom6-solo          000000000041339D  Unknown               Unknown  Unknown
+    libc-2.28.so       0000149D25FE75C5  __libc_start_main     Unknown  Unknown
+    mom6-solo          00000000004132BE  Unknown               Unknown  Unknown
     Image              PC                Routine            Line        Source             
-    mom6-solo          000000000183E5BB  mpp_error_basic            80  mpp_util_mpi.inc
-    mom6-solo          00000000006C2AE6  mom_error                 180  MOM_error_handler.F90
-    mom6-solo          000000000075D53E  set_grid_metrics_         204  MOM_grid_initialize.F90
-    mom6-solo          000000000075BFAD  set_grid_metrics           92  MOM_grid_initialize.F90
-    mom6-solo          000000000075A117  mom_initialize_fi          82  MOM_fixed_initialization.F90
-    mom6-solo          0000000000466C8A  initialize_mom           2881  MOM.F90
-    mom6-solo          00000000004387C5  mom6                      284  MOM_driver.F90
-    mom6-solo          0000000000412B2D  Unknown               Unknown  Unknown
-    libc-2.28.so       0000146D68C67865  __libc_start_main     Unknown  Unknown
-    mom6-solo          0000000000412A4E  Unknown               Unknown  Unknown
-    [gadi-cpu-spr-0187.gadi.nci.org.au:2569953] 479 more processes have sent help message help-mpi-api.txt / mpi-abort
-    [gadi-cpu-spr-0187.gadi.nci.org.au:2569953] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+    mom6-solo          00000000019BD3DF  Unknown               Unknown  Unknown
+    mom6-solo          00000000006F8816  mom_error                 182  MOM_error_handler.F90
+    mom6-solo          00000000007982BE  set_grid_metrics_         204  MOM_grid_initialize.F90
+    mom6-solo          0000000000796D2D  set_grid_metrics           92  MOM_grid_initialize.F90
+    mom6-solo          000000000079481A  mom_initialize_fi          78  MOM_fixed_initialization.F90
+    mom6-solo          000000000046ACED  initialize_mom           3018  MOM.F90
+    mom6-solo          0000000000439068  mom6                      284  MOM_driver.F90
+    mom6-solo          000000000041339D  Unknown               Unknown  Unknown
+    libc-2.28.so       00001468D73DD5C5  __libc_start_main     Unknown  Unknown
+    mom6-solo          00000000004132BE  Unknown               Unknown  Unknown
+    [gadi-cpu-spr-0192.gadi.nci.org.au:805977] 478 more processes have sent help message help-mpi-api.txt / mpi-abort
+    [gadi-cpu-spr-0192.gadi.nci.org.au:805977] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
     ```
 
 ## What we got
@@ -73,18 +73,18 @@ where `tides_025.sh` is the script below (click to expand; copy button top-right
 | What | Value |
 |---|---|
 | MOM6-examples | [`c1730b8efe16cf7f12fc8db588115cae50f3e802`](https://github.com/NOAA-GFDL/MOM6-examples/commit/c1730b8efe16cf7f12fc8db588115cae50f3e802) |
-| ACCESS-OM3 module | `access-om3/2026.05.004` |
-| MOM6 source code | `ACCESS-NRI/MOM6 2026.05.003 d11a149ccba676d524312328f7eb62560a156dc3` |
-| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo` |
-| Executable md5 | `4785d157c76c30d8d01baf7d0f69d218` |
+| ACCESS-OM3 module | `access-om3/2026.11.000` |
+| MOM6 source code | `ACCESS-NRI/MOM6 2026.11.000 67ac459a870372751cf0b15bbd1b49614139d43a` |
+| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo` |
+| Executable md5 | `18eeec8ff65db2737c592497e705f0f1` |
 | payu | `payu/1.3.6_1` (module `payu/1.3.6_1`) |
-| Date tested | 2026-11-04 |
-| PBS Job Id | `183115267.gadi-pbs` |
+| Date tested | 2026-12-02 |
+| PBS Job Id | `185718783.gadi-pbs` |
 | PBS Exit Status | `1` |
-| PBS Service Units | `22.24` |
+| PBS Service Units | `14.73` |
 | PBS NCPUs Requested | `520` |
-| PBS Walltime Used | `00:01:17` |
-| PBS Memory Used | `104.09GB` |
+| PBS Walltime Used | `00:00:51` |
+| PBS Memory Used | `99.96GB` |
 
 ??? info "Input files and md5 hashes (from payu `manifests/input.yaml`)"
     | File | md5 | Comes from |
@@ -111,7 +111,7 @@ where `tides_025.sh` is the script below (click to expand; copy button top-right
       use:
         - /g/data/vk83/modules
       load:
-        - access-om3/2026.05.004
+        - access-om3/2026.11.000
 
     storage:                 # vk83: executable, ol01: input data
       gdata:

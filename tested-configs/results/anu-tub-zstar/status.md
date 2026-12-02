@@ -1,2 +1,2 @@
 !!! success "Run status: :white_check_mark: ran successfully"
-    Tested on 2026-11-04 with `access-om3/2026.05.004` (`mom6-solo`): 312 cores, walltime used 00:07:57, 82.68 SU. Details further down this page.
+    Tested on 2026-12-02 with `access-om3/2026.11.000` (`mom6-solo`): 312 cores, walltime used 00:06:35, 68.47 SU. Details further down this page.

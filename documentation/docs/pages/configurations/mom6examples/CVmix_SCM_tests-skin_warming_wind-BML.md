@@ -1,7 +1,7 @@
 # CVmix_SCM_tests / skin_warming_wind / BML
 
 !!! failure "Run status: :x: did not run"
-    Tested on 2026-11-04 with `access-om3/2026.05.004`. The bulk-mixed-layer (BML) cases read `isopyc_coords.nc` from the run directory (`COORD_FILE = "isopyc_coords.nc"`, `INPUTDIR = "."`), but upstream only links that file in `common_BML/`, not in the `*/BML` directories, so MOM6 stops with `set_coord_from_file: Unable to open ./isopyc_coords.nc`.
+    Tested on 2026-12-02 with `access-om3/2026.11.000`. The bulk-mixed-layer (BML) cases read `isopyc_coords.nc` from the run directory (`COORD_FILE = "isopyc_coords.nc"`, `INPUTDIR = "."`), but upstream only links that file in `common_BML/`, not in the `*/BML` directories, so MOM6 stops with `set_coord_from_file: Unable to open ./isopyc_coords.nc`.
 
 
 !!! abstract "Description (as on the Overview)"
@@ -41,15 +41,15 @@ where `CVmix_SCM_tests-skin_warming_wind-BML.sh` is the script below (click to e
     FATAL:  set_coord_from_file: Unable to open ./isopyc_coords.nc
 
     Image              PC                Routine            Line        Source             
-    mom6-solo          000000000183E5BB  mpp_error_basic            80  mpp_util_mpi.inc
-    mom6-solo          00000000006C2AE6  mom_error                 180  MOM_error_handler.F90
-    mom6-solo          00000000007585E1  set_coord_from_fi         467  MOM_coord_initialization.F90
-    mom6-solo          000000000075582F  mom_initialize_co          92  MOM_coord_initialization.F90
-    mom6-solo          000000000046E543  initialize_mom           3164  MOM.F90
-    mom6-solo          00000000004387C5  mom6                      284  MOM_driver.F90
-    mom6-solo          0000000000412B2D  Unknown               Unknown  Unknown
-    libc-2.28.so       0000146348576865  __libc_start_main     Unknown  Unknown
-    mom6-solo          0000000000412A4E  Unknown               Unknown  Unknown
+    mom6-solo          00000000019BD3DF  Unknown               Unknown  Unknown
+    mom6-solo          00000000006F8816  mom_error                 182  MOM_error_handler.F90
+    mom6-solo          0000000000792E11  set_coord_from_fi         467  MOM_coord_initialization.F90
+    mom6-solo          000000000079005F  mom_initialize_co          92  MOM_coord_initialization.F90
+    mom6-solo          000000000047284A  initialize_mom           3313  MOM.F90
+    mom6-solo          0000000000439068  mom6                      284  MOM_driver.F90
+    mom6-solo          000000000041339D  Unknown               Unknown  Unknown
+    libc-2.28.so       000014BA03DD25C5  __libc_start_main     Unknown  Unknown
+    mom6-solo          00000000004132BE  Unknown               Unknown  Unknown
     --------------------------------------------------------------------------
     MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
     with errorcode 1.
@@ -67,18 +67,18 @@ where `CVmix_SCM_tests-skin_warming_wind-BML.sh` is the script below (click to e
 | What | Value |
 |---|---|
 | MOM6-examples | [`c1730b8efe16cf7f12fc8db588115cae50f3e802`](https://github.com/NOAA-GFDL/MOM6-examples/commit/c1730b8efe16cf7f12fc8db588115cae50f3e802) |
-| ACCESS-OM3 module | `access-om3/2026.05.004` |
-| MOM6 source code | `ACCESS-NRI/MOM6 2026.05.003 d11a149ccba676d524312328f7eb62560a156dc3` |
-| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo` |
-| Executable md5 | `4785d157c76c30d8d01baf7d0f69d218` |
+| ACCESS-OM3 module | `access-om3/2026.11.000` |
+| MOM6 source code | `ACCESS-NRI/MOM6 2026.11.000 67ac459a870372751cf0b15bbd1b49614139d43a` |
+| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo` |
+| Executable md5 | `18eeec8ff65db2737c592497e705f0f1` |
 | payu | `payu/1.3.6_1` (module `payu/1.3.6_1`) |
-| Date tested | 2026-11-04 |
-| PBS Job Id | `183115197.gadi-pbs` |
+| Date tested | 2026-12-02 |
+| PBS Job Id | `185718697.gadi-pbs` |
 | PBS Exit Status | `1` |
 | PBS Service Units | `0.01` |
 | PBS NCPUs Requested | `1` |
-| PBS Walltime Used | `00:00:20` |
-| PBS Memory Used | `1.15GB` |
+| PBS Walltime Used | `00:00:13` |
+| PBS Memory Used | `1.17GB` |
 
 This example needs no input files: grid, bathymetry, initial state and forcing are all set analytically in `MOM_input`.
 
@@ -96,11 +96,12 @@ This example needs no input files: grid, bathymetry, initial state and forcing a
     model: mom6
     exe: mom6-solo           # found on PATH once the module below is loaded
 
+
     modules:
       use:
         - /g/data/vk83/modules
       load:
-        - access-om3/2026.05.004
+        - access-om3/2026.11.000
 
     storage:                 # vk83: executable, ol01: input data
       gdata:

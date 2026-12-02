@@ -48,7 +48,7 @@ MOM6 did not write an initial-state file for this run (it does when `SAVE_INITIA
 ## Surface forcing
 
 
-Time-mean of the surface forcing saved in the diagnostics: `PRCmE` (Net surface water flux (precip+melt+lrunoff+ice calving-evap), from `forcing.nc`), `ustar` (Surface friction velocity = [(gustiness + tau_magnitude)/rho0]^(1/2), from `forcing.nc`).
+Time-mean of the surface forcing saved in the diagnostics: `PRCmE` (Net surface water flux (precip+melt+lrunoff+srunoff+ice calving-evap), from `forcing.nc`), `ustar` (Surface friction velocity = [(gustiness + tau_magnitude)/rho0]^(1/2), from `forcing.nc`).
 
 
 
@@ -78,7 +78,7 @@ From `ocean.stats.nc`: 721 records; time axis in days.
 ## Final state
 
 
-`temp` at the last record of `ave_prog.nc` (average over the last output interval).
+`PRCmE` at the last record of `forcing.nc` (snapshot).
 
 
 

@@ -1,4 +1,4 @@
-`temp` at the last record of `ave_prog.nc` (average over the last output interval).
+`PRCmE` at the last record of `forcing.nc` (snapshot).
 
 
 

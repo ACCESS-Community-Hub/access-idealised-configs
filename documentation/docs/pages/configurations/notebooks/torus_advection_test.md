@@ -348,7 +348,8 @@ last = None
 for f in reversed(diag_files):
     ds = open_nc(f)
     v = field if (field and field in ds) else pick_field(ds)
-    if v:
+    # skip time-independent fields (e.g. geolon in a static file that FMS gives a length-1 time axis)
+    if v and tdim(ds) in ds[v].dims:
         last = (f, ds, v)
         break
 if last:

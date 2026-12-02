@@ -71,5 +71,11 @@ From `ocean.stats.nc`: 7 records; time axis in hours.
 ## Final state
 
 
-No diagnostic output with a varying field was written for this run.
+`eta` at the last record of `MOM_IC_1.nc` (snapshot).
+
+
+
+    
+![png](@ASSETS@/tested-configs/notebooks/MESO_025_63L/notebook_16_1.png)
+    
 

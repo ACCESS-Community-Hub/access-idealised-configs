@@ -168,8 +168,13 @@ def plot_field(da, title, ax=None, h=None):
 
 def pick_field(ds):
     """The first of these that exists and is not constant."""
-    for v in ("temp", "Temp", "salt", "Salt", "e", "h", "u", "SSH", "ave_ssh"):
+    # MOM6-examples names first, then the CMOR-style names ACCESS-OM3 writes (thetao, so, zos)
+    for v in ("temp", "Temp", "thetao", "salt", "Salt", "so", "e", "h", "u", "SSH", "ave_ssh", "zos"):
         if v in ds and ds[v].size > 1 and float(ds[v].max() - ds[v].min()) > 0:
+            return v
+    # otherwise the first field on the model grid that varies (e.g. a passive tracer such as tr1)
+    for v, da in ds.data_vars.items():
+        if HORIZ & set(da.dims) and da.size > 1 and da.dtype.kind == "f" and float(da.max() - da.min()) > 0:
             return v
     return None
 ```
@@ -259,14 +264,21 @@ else:
 ```
 
 
-`MOM_IC.nc` has no field that varies in space (e.g. a uniform or resting start).
+`eta` from `MOM_IC.nc`, which MOM6 writes with the initial state.
+
+
+
+    
+![png](@ASSETS@/tested-configs/notebooks/CVmix_SCM_tests-skin_warming_wind-KPP/notebook_10_1.png)
+    
 
 
 ## Surface forcing
 
 
 ```python
-FORCING = ["taux", "tauy", "ustar", "net_heat_surface", "SW", "LwLatSens", "PRCmE", "evap", "lprec"]
+FORCING = ["taux", "tauy", "ustar", "net_heat_surface", "SW", "LwLatSens", "PRCmE", "evap", "lprec",
+           "tauuo", "tauvo", "hfds", "wfo"]      # last four: CMOR-style names written by ACCESS-OM3
 found = {}
 for f in diag_files:
     ds = open_nc(f)
@@ -274,7 +286,7 @@ for f in diag_files:
         if v in ds and v not in found and float(np.abs(ds[v]).max()) > 0:
             found[v] = (f, ds[v])
 if found:
-    shown = [v for v in ("taux", "net_heat_surface", "tauy", "PRCmE", "ustar", "SW") if v in found][:2]
+    shown = [v for v in ("taux", "tauuo", "net_heat_surface", "hfds", "tauy", "PRCmE", "ustar", "SW") if v in found][:2]
     say("Time-mean of the surface forcing saved in the diagnostics: "
         + ", ".join(f"`{v}` ({found[v][1].attrs.get('long_name', '')}, from `{os.path.basename(found[v][0])}`)" for v in shown) + ".")
     for v in shown:
@@ -345,7 +357,8 @@ last = None
 for f in reversed(diag_files):
     ds = open_nc(f)
     v = field if (field and field in ds) else pick_field(ds)
-    if v:
+    # skip time-independent fields (e.g. geolon in a static file that FMS gives a length-1 time axis)
+    if v and tdim(ds) in ds[v].dims:
         last = (f, ds, v)
         break
 if last:
@@ -360,7 +373,7 @@ else:
 ```
 
 
-`temp` at the last record of `prog_z.nc` (snapshot).
+`Kd_interface` at the last record of `visc.nc` (average over the last output interval).
 
 
 

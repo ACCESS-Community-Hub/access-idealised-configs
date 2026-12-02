@@ -16,15 +16,15 @@
   "FATAL:  set_coord_from_file: Unable to open ./isopyc_coords.nc",
   "",
   "Image              PC                Routine            Line        Source             ",
-  "mom6-solo          000000000183E5BB  mpp_error_basic            80  mpp_util_mpi.inc",
-  "mom6-solo          00000000006C2AE6  mom_error                 180  MOM_error_handler.F90",
-  "mom6-solo          00000000007585E1  set_coord_from_fi         467  MOM_coord_initialization.F90",
-  "mom6-solo          000000000075582F  mom_initialize_co          92  MOM_coord_initialization.F90",
-  "mom6-solo          000000000046E543  initialize_mom           3164  MOM.F90",
-  "mom6-solo          00000000004387C5  mom6                      284  MOM_driver.F90",
-  "mom6-solo          0000000000412B2D  Unknown               Unknown  Unknown",
-  "libc-2.28.so       000014C740E1E865  __libc_start_main     Unknown  Unknown",
-  "mom6-solo          0000000000412A4E  Unknown               Unknown  Unknown",
+  "mom6-solo          00000000019BD3DF  Unknown               Unknown  Unknown",
+  "mom6-solo          00000000006F8816  mom_error                 182  MOM_error_handler.F90",
+  "mom6-solo          0000000000792E11  set_coord_from_fi         467  MOM_coord_initialization.F90",
+  "mom6-solo          000000000079005F  mom_initialize_co          92  MOM_coord_initialization.F90",
+  "mom6-solo          000000000047284A  initialize_mom           3313  MOM.F90",
+  "mom6-solo          0000000000439068  mom6                      284  MOM_driver.F90",
+  "mom6-solo          000000000041339D  Unknown               Unknown  Unknown",
+  "libc-2.28.so       000014B280B6F5C5  __libc_start_main     Unknown  Unknown",
+  "mom6-solo          00000000004132BE  Unknown               Unknown  Unknown",
   "--------------------------------------------------------------------------",
   "MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD",
   "with errorcode 1.",
@@ -36,21 +36,21 @@
  ],
  "exe": {
   "mom6-solo": {
-   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo",
-   "md5": "4785d157c76c30d8d01baf7d0f69d218"
+   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo",
+   "md5": "18eeec8ff65db2737c592497e705f0f1"
   }
  },
  "inputs": {},
- "config_yaml": "# payu configuration for MOM6-examples/ocean_only/CVmix_SCM_tests/mech_only/BML (written by CVmix_SCM_tests-mech_only-BML.sh)\nproject: tm70\nqueue: normalsr          # mom6-solo is compiled for Sapphire Rapids nodes\nncpus: 1\nwalltime: 00:30:00\njobname: CVmix_SCM_tests-mech_only-BML\nexperiment: CVmix_SCM_tests-mech_only-BML\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo           # found on PATH once the module below is loaded\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.05.004\n\nstorage:                 # vk83: executable, ol01: input data\n  gdata:\n    - vk83\n    - ol01\n\ncollate: false           # mom6 writes un-split netCDF files when IO_LAYOUT = 1,1\nrunlog: false            # don't commit run logs into the MOM6-examples clone\nmetadata:\n  enable: false\n",
+ "config_yaml": "# payu configuration for MOM6-examples/ocean_only/CVmix_SCM_tests/mech_only/BML (written by CVmix_SCM_tests-mech_only-BML.sh)\nproject: tm70\nqueue: normalsr          # mom6-solo is compiled for Sapphire Rapids nodes\nncpus: 1\nwalltime: 00:30:00\njobname: CVmix_SCM_tests-mech_only-BML\nexperiment: CVmix_SCM_tests-mech_only-BML\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo           # found on PATH once the module below is loaded\n\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.11.000\n\nstorage:                 # vk83: executable, ol01: input data\n  gdata:\n    - vk83\n    - ol01\n\ncollate: false           # mom6 writes un-split netCDF files when IO_LAYOUT = 1,1\nrunlog: false            # don't commit run logs into the MOM6-examples clone\nmetadata:\n  enable: false\n",
  "pbs": {
-  "Job Id": "183115184.gadi-pbs",
+  "Job Id": "185718683.gadi-pbs",
   "Exit Status": "1",
   "Service Units": "0.01",
   "NCPUs Requested": "1",
-  "Walltime Used": "00:00:19",
-  "Memory Used": "1.15GB"
+  "Walltime Used": "00:00:11",
+  "Memory Used": "1.17GB"
  },
- "pbs_log": "CVmix_SCM_tests.o183115184",
+ "pbs_log": "CVmix_SCM_tests.o185718683",
  "key_params": {},
  "param_changes": {
   "added": [],

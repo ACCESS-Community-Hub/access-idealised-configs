@@ -82,7 +82,7 @@ From `ocean.stats.nc`: 19 records; time axis in days.
 ## Final state
 
 
-`temp` at the last record of `prog_z.nc` (snapshot).
+`Kd_interface` at the last record of `visc.nc` (average over the last output interval).
 
 
 

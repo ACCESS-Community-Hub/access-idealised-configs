@@ -1,5 +1,5 @@
 !!! success "Tested: this configuration runs"
-    Ran on Gadi on 2026-11-04 with `access-om3/2026.05.004` (`mom6-solo`) and `payu/1.3.6_1`: 312 cores, walltime used 00:07:57, 82.68 SU.
+    Ran on Gadi on 2026-12-02 with `access-om3/2026.11.000` (`mom6-solo`) and `payu/1.3.6_1`: 312 cores, walltime used 00:06:35, 68.47 SU.
 
 ### What we got
 
@@ -11,6 +11,8 @@ Last lines of `ocean.stats`:
   2160,      30.000,     0, En 2.2344876639622647E-05, CFL  0.00971, SL -3.3311E-10, M 1.98038E+20, S 35.0000, T  5.8749, Me  3.26E-19, Se -1.29E-16, Te -9.95E-18
   2232,      31.000,     0, En 2.2542865984382882E-05, CFL  0.00961, SL -3.3188E-10, M 1.98038E+20, S 35.0000, T  5.8752, Me  1.46E-19, Se  4.54E-17, Te -1.56E-17
 ```
+
+Compared with the previous tested release, `access-om3/2026.05.004` (tested 2026-11-04): `ocean.stats` is **identical**, bit for bit, so the answers did not change.
 
 ### Domain, forcing and output
 
@@ -120,18 +122,18 @@ From `ocean.stats.nc`: 32 records; time axis in days.
 | What | Value |
 |---|---|
 | Configuration | [ACCESS-Community-Hub/anu-tub](https://github.com/ACCESS-Community-Hub/anu-tub) `e413708c`, `zstar` coordinate |
-| ACCESS-OM3 module | `access-om3/2026.05.004` |
-| MOM6 source code | `ACCESS-NRI/MOM6 2026.05.003 d11a149ccba676d524312328f7eb62560a156dc3` |
-| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo` |
-| Executable md5 | `4785d157c76c30d8d01baf7d0f69d218` |
+| ACCESS-OM3 module | `access-om3/2026.11.000` |
+| MOM6 source code | `ACCESS-NRI/MOM6 2026.11.000 67ac459a870372751cf0b15bbd1b49614139d43a` |
+| Executable | `/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo` |
+| Executable md5 | `18eeec8ff65db2737c592497e705f0f1` |
 | payu | `1.3.6_1` (module `payu/1.3.6_1`) |
-| Date tested | 2026-11-04 |
-| PBS Job Id | `183114788.gadi-pbs` |
+| Date tested | 2026-12-02 |
+| PBS Job Id | `185718790.gadi-pbs` |
 | PBS Exit Status | `0` |
-| PBS Service Units | `82.68` |
+| PBS Service Units | `68.47` |
 | PBS NCPUs Requested | `312` |
-| PBS Walltime Used | `00:07:57` |
-| PBS Memory Used | `90.94GB` |
+| PBS Walltime Used | `00:06:35` |
+| PBS Memory Used | `90.22GB` |
 
 ??? info "Input files and md5 hashes (from payu `manifests/input.yaml`)"
     | File | md5 | Comes from |
@@ -144,8 +146,8 @@ From `ocean.stats.nc`: 32 records; time axis in days.
     | Variable | Value |
     |---|---|
     | `LD_LIBRARY_PATH` | `/apps/openmpi/4.1.7/lib:/apps/openmpi/4.1.7/lib/profilers` |
-    | `LOADEDMODULES` | `access3-share/2026.03.002-eale5gm:access-cice/CICE6.6.3-2-huasrvo:access-mocsy/2025.07.002-saj7rvh:access-generic-tracers/2026.09.000-e3zb3ez:access-mom6/2026.05.003-ld7hklz:access-ww3/2026.03.001-bjzidie:access3/2026.03.002-26wbxup:access-om3/2026.05.004:pbs:openmpi/4.1.7` |
-    | `OMPI_MCA_orte_tmpdir_base` | `/jobfs/183114788.gadi-pbs` |
+    | `LOADEDMODULES` | `openmpi/4.1.7:access3-share/2026.03.004-4lwyvn5:access-cice/CICE6.6.3-2026.11.0-vyg4k3r:access-mocsy/2025.07.002-a4hpk6v:access-generic-tracers/2026.10.000-isy5g3g:access-mom6/2026.11.000-waepi33:access-ww3/2026.03.002-hmsubz2:access3/2026.03.004-jv62ykk:access-om3/2026.11.000:pbs` |
+    | `OMPI_MCA_orte_tmpdir_base` | `/jobfs/185718790.gadi-pbs` |
     | `PAYU_TELEMETRY_ENV_VERSION` | `1.3.6_1` |
     | `PBS_NCI_NCPUS_PER_NODE` | `104` |
     | `PBS_NCPUS` | `312` |
@@ -165,7 +167,7 @@ From `ocean.stats.nc`: 32 records; time axis in days.
       use:
         - /g/data/vk83/modules
       load:
-        - access-om3/2026.05.004
+        - access-om3/2026.11.000
 
     queue: normalsr
     ncpus: 312
@@ -204,7 +206,7 @@ From `ocean.stats.nc`: 32 records; time axis in days.
     | `Vertical_coordinate.nc` | 0.00 MB | The vertical coordinate: target values of the layers or levels |
     | `ocean.stats.nc` | 0.09 MB | Domain totals at each energy-save time (energy, mass, heat, salt, maximum CFL); the netCDF form of `ocean.stats` |
     | `ocean_daily.nc` | 63.64 MB | Diagnostics set in `diag_table`: time averages of `zos`, `tos`, `umo_2d`, `vmo_2d`, every 1 days |
-    | `ocean_geometry.nc` | 19.56 MB | Static grid: coordinates, cell sizes and areas, bottom depth `D`, Coriolis parameter, land mask |
+    | `ocean_geometry.nc` | 23.67 MB | Static grid: coordinates, cell sizes and areas, bottom depth `D`, Coriolis parameter, land mask |
     | `ocean_month.nc` | 158.77 MB | Diagnostics set in `diag_table`: time averages of `volcello`, `pbo`, `pso`, `thkcello`, `zos`, `thetao`, `tob`, `rhopot2` and 6 more, every 1 months |
     | `ocean_month_rho2.nc` | 71.85 MB | Diagnostics set in `diag_table`: time averages of `volcello`, `thkcello`, `umo`, `vmo`, every 1 months |
     | `ocean_month_z.nc` | 230.73 MB | Diagnostics set in `diag_table`: time averages of `volcello`, `thetao`, `rhopot2`, `agessc`, `uo`, `vo`, every 1 months |

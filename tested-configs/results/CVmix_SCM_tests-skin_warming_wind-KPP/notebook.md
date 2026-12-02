@@ -42,7 +42,13 @@ Grid: 2 x 2 points (`GRID_CONFIG = cartesian`), x from 0.5 to 1.5 degrees_east, 
 ## Initial state
 
 
-`MOM_IC.nc` has no field that varies in space (e.g. a uniform or resting start).
+`eta` from `MOM_IC.nc`, which MOM6 writes with the initial state.
+
+
+
+    
+![png](@ASSETS@/tested-configs/notebooks/CVmix_SCM_tests-skin_warming_wind-KPP/notebook_10_1.png)
+    
 
 
 ## Surface forcing
@@ -78,7 +84,7 @@ From `ocean.stats.nc`: 21 records; time axis in days.
 ## Final state
 
 
-`temp` at the last record of `prog_z.nc` (snapshot).
+`Kd_interface` at the last record of `visc.nc` (average over the last output interval).
 
 
 

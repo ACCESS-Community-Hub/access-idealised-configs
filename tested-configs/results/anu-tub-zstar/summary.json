@@ -12,8 +12,8 @@
  "ok": true,
  "exe": {
   "mom6-solo": {
-   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.05.003-ld7hklzo5ajizx5u4yl74i4ijberrpv6/bin/mom6-solo",
-   "md5": "4785d157c76c30d8d01baf7d0f69d218"
+   "fullpath": "/g/data/vk83/apps/spack/1.1/release/linux-x86_64_v4/access-mom6-2026.11.000-waepi33evn6gsl57uvfuqfysytvoy43c/bin/mom6-solo",
+   "md5": "18eeec8ff65db2737c592497e705f0f1"
   }
  },
  "inputs": {
@@ -30,25 +30,25 @@
    "md5": "53582824d67e2420f52498cfdff1d593"
   }
  },
- "config_yaml": "# Payu configuration\n\n# If submitting to a different project to your default, uncomment line below\n# and change project code as appropriate; also set shortpath below\nproject: tm70\n# Force payu to always find, and save, files in this scratch project directory\n# shortpath: /scratch/<project>\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.05.004\n\nqueue: normalsr\nncpus: 312\nwalltime: 01:00:00\njobname: anu-tub-zstar\nexperiment: anu-tub-zstar\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo\ninput:\n  # Inputs can be created using the notebook in ./input\n  - ./input/topog.nc\n  - ./input/forcing.nc\n  - ./input/sst.nc\n\nrunlog: false\nmetadata:\n  enable: false\nmanifest:\n  reproduce:\n    exe: false   # manifests/exe.yaml records the pre-release exe\n\ncollate: false\n\nqsub_flags: -W umask=027\n\nrestart_freq: 1\n\n",
+ "config_yaml": "# Payu configuration\n\n# If submitting to a different project to your default, uncomment line below\n# and change project code as appropriate; also set shortpath below\nproject: tm70\n# Force payu to always find, and save, files in this scratch project directory\n# shortpath: /scratch/<project>\n\nmodules:\n  use:\n    - /g/data/vk83/modules\n  load:\n    - access-om3/2026.11.000\n\nqueue: normalsr\nncpus: 312\nwalltime: 01:00:00\njobname: anu-tub-zstar\nexperiment: anu-tub-zstar\nlaboratory: /g/data/tm70/cyb561/repos/claude/mom6-idealised-configs/runs/lab\n\nmodel: mom6\nexe: mom6-solo\ninput:\n  # Inputs can be created using the notebook in ./input\n  - ./input/topog.nc\n  - ./input/forcing.nc\n  - ./input/sst.nc\n\nrunlog: false\nmetadata:\n  enable: false\nmanifest:\n  reproduce:\n    exe: false   # manifests/exe.yaml records the pre-release exe\n\ncollate: false\n\nqsub_flags: -W umask=027\n\nrestart_freq: 1\n\n",
  "env": {
   "LD_LIBRARY_PATH": "/apps/openmpi/4.1.7/lib:/apps/openmpi/4.1.7/lib/profilers",
-  "LOADEDMODULES": "access3-share/2026.03.002-eale5gm:access-cice/CICE6.6.3-2-huasrvo:access-mocsy/2025.07.002-saj7rvh:access-generic-tracers/2026.09.000-e3zb3ez:access-mom6/2026.05.003-ld7hklz:access-ww3/2026.03.001-bjzidie:access3/2026.03.002-26wbxup:access-om3/2026.05.004:pbs:openmpi/4.1.7",
-  "OMPI_MCA_orte_tmpdir_base": "/jobfs/183114788.gadi-pbs",
+  "LOADEDMODULES": "openmpi/4.1.7:access3-share/2026.03.004-4lwyvn5:access-cice/CICE6.6.3-2026.11.0-vyg4k3r:access-mocsy/2025.07.002-a4hpk6v:access-generic-tracers/2026.10.000-isy5g3g:access-mom6/2026.11.000-waepi33:access-ww3/2026.03.002-hmsubz2:access3/2026.03.004-jv62ykk:access-om3/2026.11.000:pbs",
+  "OMPI_MCA_orte_tmpdir_base": "/jobfs/185718790.gadi-pbs",
   "PAYU_TELEMETRY_ENV_VERSION": "1.3.6_1",
   "PBS_NCI_NCPUS_PER_NODE": "104",
   "PBS_NCPUS": "312",
   "PBS_QUEUE": "normalsr-exec"
  },
  "pbs": {
-  "Job Id": "183114788.gadi-pbs",
+  "Job Id": "185718790.gadi-pbs",
   "Exit Status": "0",
-  "Service Units": "82.68",
+  "Service Units": "68.47",
   "NCPUs Requested": "312",
-  "Walltime Used": "00:07:57",
-  "Memory Used": "90.94GB"
+  "Walltime Used": "00:06:35",
+  "Memory Used": "90.22GB"
  },
- "pbs_log": "anu-tub-zstar.o183114788",
+ "pbs_log": "anu-tub-zstar.o185718790",
  "key_params": {
   "NIGLOBAL": "160",
   "NJGLOBAL": "800",
@@ -83,7 +83,7 @@
   "Vertical_coordinate.nc": 3128,
   "ocean.stats.nc": 85000,
   "ocean_daily.nc": 63643888,
-  "ocean_geometry.nc": 19559952,
+  "ocean_geometry.nc": 23671880,
   "ocean_month.nc": 158768060,
   "ocean_month_rho2.nc": 71850736,
   "ocean_month_z.nc": 230725744,
