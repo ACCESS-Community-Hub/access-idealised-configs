@@ -78,14 +78,14 @@ picks up the latest restart automatically.
 !!! warning "Things we found while testing (suggested README fixes)"
     - `config.yaml` sets `manifest: reproduce: exe: true` and `manifests/exe.yaml` records
       the pre-release executable (`access-om3/pr140-7`). If you use a different executable
-      (such as the released `access-om3/2026.05.004`), payu stops with
+      (such as the released `access-om3/2026.11.000`), payu stops with
       `Run cannot reproduce: manifest manifests/exe.yaml is not correct`. Set
       `exe: false` under `manifest: reproduce:` (the script does this), or update the
       manifest.
     - The `hycom1` coordinate reads `hycom1_75_800m.nc`, which the notebook does not
       create, so `COORD=hycom1` will not run out of the box.
     - The pre-release module `access-om3/pr140-7` in `config.yaml` can be swapped for the
-      released `access-om3/2026.05.004` (which now ships `mom6-solo`).
+      released `access-om3/2026.11.000` (which now ships `mom6-solo`).
 
 ## Changing the experiment
 

@@ -60,7 +60,7 @@ Lake `normal` queue. The script above instead uses:
 
 | | branch `config.yaml` | tested script |
 |---|---|---|
-| executable | `/g/data/x77/cy8964/.../MOM6` (ninja build) | `mom6-solo` from `access-om3/2026.05.004` |
+| executable | `/g/data/x77/cy8964/.../MOM6` (ninja build) | `mom6-solo` from `access-om3/2026.11.000` |
 | input | `/g/data/x77/cy8964/.../INPUT` | `INPUT/` of `claireyung/isomip-test-mom6-for-iom3-configs` (same file, md5 `a9e43676e2c0acbfe1d48ce856d2ff84`) |
 | MPI | `mpi: module: openmpi/4.1.2` | provided by the module |
 | queue | `normal`, `platform: nodesize: 48` | `normalsr` (the executable is built for Sapphire Rapids) |
